@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  /* Font Family Overrides */
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  /* Custom Color Tokens (Warm Editorial & Project Accents) */
+  --color-paper-light: #FBFBF9;
+  --color-paper-dark: #0A0A09;
+  
+  --color-ink-light: #1C1C1A;
+  --color-ink-dark: #F4F4F3;
+  
+  --color-border-light: #E5E5E0;
+  --color-border-dark: #222220;
+
+  --color-accent-gold: #C5A880;
+  --color-accent-bronze: #8C6D4F;
+  
+  /* Project Accents */
+  --color-proj-emerald: #10B981;
+  --color-proj-cobalt: #2563EB;
+  --color-proj-amber: #D97706;
+  --color-proj-indigo: #6366F1;
+  --color-proj-rose: #E11D48;
+}
+
+/* Base resets & custom global styles */
+@layer base {
+  html {
+    scroll-behavior: auto; /* Handled by Lenis */
+    overflow-x: hidden;
+  }
+  
+  body {
+    background-color: var(--color-paper-light);
+    color: var(--color-ink-light);
+    font-family: var(--font-sans);
+    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+    overflow-x: hidden;
+  }
+
+  body.dark {
+    background-color: var(--color-paper-dark);
+    color: var(--color-ink-dark);
+  }
+
+  /* Custom Selection highlight */
+  ::selection {
+    background-color: var(--color-accent-gold);
+    color: var(--color-paper-dark);
+  }
+  
+  body.dark ::selection {
+    background-color: var(--color-accent-bronze);
+    color: var(--color-paper-light);
+  }
+
+  /* Accessible outline focus states */
+  *:focus-visible {
+    outline: 2px solid var(--color-accent-gold);
+    outline-offset: 4px;
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(140, 109, 79, 0.2);
+  border-radius: 3px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(197, 168, 128, 0.2);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-bronze);
+}
+
+/* Lenis layout styles (Recommended by Lenis docs) */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis-stopped {
+  overflow: hidden;
+}
+.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Text reveal utilities (Editorial look) */
+.text-reveal-container {
+  overflow: hidden;
+  position: relative;
+}
+
+.text-reveal-item {
+  display: inline-block;
+  transform: translateY(100%);
+  animation: reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes reveal {
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Thin Grid layout definitions */
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+}
+@media (max-width: 1024px) {
+  .editorial-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+@media (max-width: 640px) {
+  .editorial-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+/* Clean, thin borders */
+.thin-border {
+  border: 1px solid var(--color-border-light);
+}
+.dark .thin-border {
+  border: 1px solid var(--color-border-dark);
+}
+
+.thin-border-b {
+  border-bottom: 1px solid var(--color-border-light);
+}
+.dark .thin-border-b {
+  border-bottom: 1px solid var(--color-border-dark);
+}
+
+.thin-border-r {
+  border-right: 1px solid var(--color-border-light);
+}
+.dark .thin-border-r {
+  border-right: 1px solid var(--color-border-dark);
+}
+
+/* Utility to override animations for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+    transform: none !important;
+  }
+  .text-reveal-item {
+    transform: none !important;
+    animation: none !important;
+  }
+}
