@@ -12,6 +12,7 @@ export default function Navbar({ onOpenPalette }) {
   
   const [prevScrollY, setPrevScrollY] = useState(0);
   const [visible, setVisible] = useState(true);
+  const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
 
@@ -34,10 +35,11 @@ export default function Navbar({ onOpenPalette }) {
   useEffect(() => {
     const handleScroll = () => {
       const currentScroll = window.scrollY;
+      setScrolled(currentScroll > 10);
       if (currentScroll > prevScrollY && currentScroll > 80) {
-        setVisible(false); // scrolling down
+        setVisible(false);
       } else {
-        setVisible(true); // scrolling up
+        setVisible(true);
       }
       setPrevScrollY(currentScroll);
     };
@@ -100,7 +102,6 @@ export default function Navbar({ onOpenPalette }) {
         const element = document.getElementById(id);
         if (element) {
           element.scrollIntoView({ behavior: 'smooth' });
-          // Update URL hash
           window.history.pushState(null, '', `#${id}`);
         }
       }
@@ -110,29 +111,33 @@ export default function Navbar({ onOpenPalette }) {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 bg-paper-light/85 dark:bg-paper-dark/85 backdrop-blur-md thin-border-b transition-transform duration-300
-          ${visible ? 'translate-y-0' : '-translate-y-full'}`}
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300
+          ${visible ? 'translate-y-0' : '-translate-y-full'}
+          ${scrolled
+            ? 'bg-paper-light/90 dark:bg-paper-dark/90 backdrop-blur-lg border-b border-border-light dark:border-border-dark'
+            : 'bg-transparent'
+          }`}
       >
         {/* Scroll Progress Bar */}
         <motion.div
-          className="absolute bottom-0 left-0 right-0 h-[2px] bg-accent-gold dark:bg-accent-gold origin-left"
+          className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-accent-gold origin-left"
           style={{ scaleX }}
         />
 
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           {/* Logo */}
           <Link
             to="/"
             className="flex items-center gap-1.5 focus:outline-none"
             onClick={() => setMobileMenuOpen(false)}
           >
-            <span className="font-serif text-lg font-bold tracking-tight text-ink-light dark:text-ink-dark">
-              Kavy<span className="font-serif italic text-accent-bronze dark:text-accent-gold font-medium ml-0.5">Amrutiya</span>
+            <span className="font-serif text-lg font-semibold tracking-tight text-ink-light dark:text-ink-dark">
+              Kavy<span className="font-serif italic text-accent-gold font-normal ml-0.5">Amrutiya</span>
             </span>
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-8" aria-label="Main Navigation">
+          <nav className="hidden md:flex items-center gap-7" aria-label="Main Navigation">
             {navLinks.map((link) => {
               const isSectionActive = activeSection === link.id || (location.pathname === link.href && !link.href.includes('#'));
               return (
@@ -140,14 +145,14 @@ export default function Navbar({ onOpenPalette }) {
                   key={link.label}
                   to={link.href}
                   onClick={(e) => handleLinkClick(e, link.href)}
-                  className={`text-[13px] font-sans font-medium transition-colors hover:text-accent-bronze dark:hover:text-accent-gold relative py-1
-                    ${isSectionActive ? 'text-accent-bronze dark:text-accent-gold font-semibold' : 'text-neutral-500 dark:text-neutral-400'}`}
+                  className={`text-[13px] font-sans font-medium transition-colors relative py-1
+                    ${isSectionActive ? 'text-accent-gold' : 'text-[#5E5E5E] dark:text-neutral-400 hover:text-ink-light dark:hover:text-ink-dark'}`}
                 >
                   {link.label}
                   {isSectionActive && (
                     <motion.span
                       layoutId="activeNavIndicator"
-                      className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-accent-bronze dark:bg-accent-gold"
+                      className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-accent-gold"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -157,25 +162,23 @@ export default function Navbar({ onOpenPalette }) {
           </nav>
 
           {/* Action Bar */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             {/* Search / Command Palette Toggle */}
             <button
               onClick={onOpenPalette}
-              className="p-2 text-neutral-500 hover:text-ink-light dark:text-neutral-400 dark:hover:text-ink-dark rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-900 transition focus:outline-none"
+              className="p-2 text-[#5E5E5E] hover:text-ink-light dark:text-neutral-400 dark:hover:text-ink-dark rounded-md hover:bg-black/5 dark:hover:bg-white/5 transition focus:outline-none"
               aria-label="Open Command Palette (Cmd+K)"
-              data-cursor="SEARCH"
             >
-              <Search className="w-[18px] h-[18px]" />
+              <Search className="w-[17px] h-[17px]" />
             </button>
 
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className="p-2 text-neutral-500 hover:text-ink-light dark:text-neutral-400 dark:hover:text-ink-dark rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-900 transition focus:outline-none"
+              className="p-2 text-[#5E5E5E] hover:text-ink-light dark:text-neutral-400 dark:hover:text-ink-dark rounded-md hover:bg-black/5 dark:hover:bg-white/5 transition focus:outline-none"
               aria-label="Toggle Theme Mode"
-              data-cursor="THEME"
             >
-              {theme === 'light' ? <Moon className="w-[18px] h-[18px]" /> : <Sun className="w-[18px] h-[18px]" />}
+              {theme === 'light' ? <Moon className="w-[17px] h-[17px]" /> : <Sun className="w-[17px] h-[17px]" />}
             </button>
 
             {/* Resume Call-to-action */}
@@ -183,8 +186,7 @@ export default function Navbar({ onOpenPalette }) {
               href={personalInfo.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono border border-neutral-300 dark:border-neutral-700 hover:border-accent-bronze dark:hover:border-accent-gold hover:text-accent-bronze dark:hover:text-accent-gold rounded transition"
-              data-cursor="RESUME"
+              className="hidden sm:inline-flex items-center gap-1.5 ml-2 px-3 py-1.5 text-xs font-sans font-medium border border-border-light dark:border-border-dark hover:border-accent-gold hover:text-accent-gold rounded-md transition"
             >
               <FileText className="w-3.5 h-3.5" />
               <span>Resume</span>
@@ -193,10 +195,10 @@ export default function Navbar({ onOpenPalette }) {
             {/* Mobile Menu Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 md:hidden text-neutral-500 hover:text-ink-light dark:text-neutral-400 dark:hover:text-ink-dark rounded-md focus:outline-none"
+              className="p-2 md:hidden text-[#5E5E5E] hover:text-ink-light dark:text-neutral-400 dark:hover:text-ink-dark rounded-md focus:outline-none"
               aria-label="Toggle Mobile Menu"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
@@ -204,38 +206,37 @@ export default function Navbar({ onOpenPalette }) {
 
       {/* Mobile Navigation Drawer */}
       <div
-        className={`fixed inset-0 z-30 bg-paper-light dark:bg-paper-dark md:hidden transition-transform duration-500 ease-in-out pt-20 px-6
+        className={`fixed inset-0 z-30 bg-paper-light dark:bg-paper-dark md:hidden transition-transform duration-400 ease-in-out pt-20 px-6
           ${mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}
       >
-        <div className="flex flex-col gap-6 mt-8">
-          <div className="text-[10px] font-mono tracking-widest text-neutral-400 uppercase thin-border-b pb-2">
+        <div className="flex flex-col gap-5 mt-8">
+          <div className="text-xs font-sans font-medium tracking-wide text-[#5E5E5E] uppercase border-b border-border-light dark:border-border-dark pb-3">
             Navigation
           </div>
-          {navLinks.map((link, idx) => (
+          {navLinks.map((link) => (
             <Link
               key={link.label}
               to={link.href}
               onClick={(e) => handleLinkClick(e, link.href)}
-              className="text-2xl font-serif font-semibold text-ink-light dark:text-ink-dark hover:text-accent-bronze dark:hover:text-accent-gold flex items-center justify-between group"
+              className="text-xl font-serif font-medium text-ink-light dark:text-ink-dark hover:text-accent-gold flex items-center justify-between transition-colors"
             >
               <span>{link.label}</span>
-              <span className="text-xs font-mono text-neutral-400">0{idx + 1}.</span>
             </Link>
           ))}
           
-          <div className="mt-8 pt-8 thin-border-t flex flex-col gap-4">
+          <div className="mt-8 pt-8 border-t border-border-light dark:border-border-dark flex flex-col gap-4">
             <a
               href={personalInfo.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full flex items-center justify-center gap-2 py-3 border border-neutral-300 dark:border-neutral-700 rounded text-sm font-mono text-ink-light dark:text-ink-dark"
+              className="w-full flex items-center justify-center gap-2 py-3 border border-border-light dark:border-border-dark rounded-md text-sm font-sans font-medium text-ink-light dark:text-ink-dark hover:border-accent-gold transition"
             >
               <FileText className="w-4 h-4" />
-              <span>Download Resume PDF</span>
+              <span>Download Resume</span>
             </a>
             
-            <div className="text-center text-[10px] font-mono text-neutral-400 mt-4">
-              Press <kbd className="border border-neutral-300 dark:border-neutral-700 px-1 rounded">Cmd+K</kbd> to open search
+            <div className="text-center text-xs font-sans text-[#5E5E5E] mt-4">
+              Press <kbd className="border border-border-light dark:border-border-dark px-1.5 py-0.5 rounded text-[11px]">⌘K</kbd> to open search
             </div>
           </div>
         </div>

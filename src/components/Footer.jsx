@@ -21,7 +21,6 @@ export default function Footer() {
   const [time, setTime] = useState('');
   const [copied, setCopied] = useState(false);
 
-  // India Time (IST) Clock
   useEffect(() => {
     const updateTime = () => {
       const options = {
@@ -53,132 +52,124 @@ export default function Footer() {
   };
 
   return (
-    <footer className="w-full bg-paper-light dark:bg-paper-dark thin-border-t py-16 px-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-12">
+    <footer className="w-full bg-paper-light dark:bg-paper-dark border-t border-border-light dark:border-border-dark py-14 px-6">
+      <div className="max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-10">
           {/* Column 1: Logo & Brief */}
           <div className="md:col-span-4 flex flex-col justify-between">
             <div>
-              <span className="font-serif text-xl font-bold tracking-tight text-ink-light dark:text-ink-dark">
-                Kavy<span className="font-serif italic text-accent-bronze dark:text-accent-gold font-medium ml-0.5">Amrutiya</span>
+              <span className="font-serif text-lg font-semibold tracking-tight text-ink-light dark:text-ink-dark">
+                Kavy<span className="font-serif italic text-accent-gold font-normal ml-0.5">Amrutiya</span>
               </span>
-              <p className="mt-3 text-xs text-neutral-400 font-mono max-w-xs leading-relaxed">
-                Systems Engineer. Focused on robust SaaS dashboards, data analysis frameworks, and safe local LLM architectures.
+              <p className="mt-3 text-sm text-[#5E5E5E] dark:text-neutral-400 font-sans max-w-xs leading-relaxed">
+                Systems Engineer focused on robust dashboards, data analysis frameworks, and safe local LLM architectures.
               </p>
             </div>
-            <div className="mt-6 text-xs text-neutral-400 font-mono">
-              © {new Date().getFullYear()} Kavy Amrutiya.
+            <div className="mt-6 text-xs text-[#5E5E5E] font-sans">
+              © {new Date().getFullYear()} Kavy Amrutiya
             </div>
           </div>
 
-          {/* Column 2: Index / Navigation Links */}
+          {/* Column 2: Navigation */}
           <div className="md:col-span-3">
-            <div className="text-[10px] font-mono tracking-widest text-neutral-400 uppercase mb-4">
+            <div className="text-xs font-sans font-medium text-[#5E5E5E] uppercase tracking-wide mb-4">
               Directory
             </div>
-            <ul className="space-y-2 text-sm font-medium">
+            <ul className="space-y-2.5 text-sm font-sans">
               <li>
-                <a href="/#projects" className="text-neutral-500 hover:text-accent-bronze dark:hover:text-accent-gold transition">
+                <a href="/#projects" className="text-[#5E5E5E] hover:text-accent-gold transition">
                   Selected Work
                 </a>
               </li>
               <li>
-                <a href="/#philosophy" className="text-neutral-500 hover:text-accent-bronze dark:hover:text-accent-gold transition">
+                <a href="/#philosophy" className="text-[#5E5E5E] hover:text-accent-gold transition">
                   Engineering Philosophy
                 </a>
               </li>
               <li>
-                <a href="/about" className="text-neutral-500 hover:text-accent-bronze dark:hover:text-accent-gold transition">
-                  About & Methods
+                <a href="/about" className="text-[#5E5E5E] hover:text-accent-gold transition">
+                  About
                 </a>
               </li>
               <li>
-                <a href="/#timeline" className="text-neutral-500 hover:text-accent-bronze dark:hover:text-accent-gold transition">
+                <a href="/#timeline" className="text-[#5E5E5E] hover:text-accent-gold transition">
                   Timeline
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Contact & Copy Action */}
+          {/* Column 3: Contact */}
           <div className="md:col-span-3">
-            <div className="text-[10px] font-mono tracking-widest text-neutral-400 uppercase mb-4">
+            <div className="text-xs font-sans font-medium text-[#5E5E5E] uppercase tracking-wide mb-4">
               Get in Touch
             </div>
             <div className="flex flex-col gap-3">
-              {/* Copy Email Button */}
               <button
                 onClick={handleCopyEmail}
-                className="inline-flex items-center justify-between w-full max-w-xs px-3 py-2 text-xs font-mono border border-neutral-300 dark:border-neutral-700 hover:border-accent-bronze dark:hover:border-accent-gold rounded transition text-left group"
-                data-cursor="COPY"
+                className="inline-flex items-center justify-between w-full max-w-xs px-3 py-2 text-sm font-sans border border-border-light dark:border-border-dark hover:border-accent-gold rounded-md transition text-left group"
               >
-                <span className="truncate mr-2">{personalInfo.email}</span>
+                <span className="truncate mr-2 text-[#5E5E5E]">{personalInfo.email}</span>
                 {copied ? (
-                  <Check className="w-3.5 h-3.5 text-green-500 flex-shrink-0" />
+                  <Check className="w-3.5 h-3.5 text-[#10B981] flex-shrink-0" />
                 ) : (
-                  <Copy className="w-3.5 h-3.5 text-neutral-400 group-hover:text-accent-bronze dark:group-hover:text-accent-gold flex-shrink-0" />
+                  <Copy className="w-3.5 h-3.5 text-[#5E5E5E] group-hover:text-accent-gold flex-shrink-0" />
                 )}
               </button>
 
-              {/* Social Channels */}
-              <div className="flex items-center gap-4 mt-2">
+              <div className="flex items-center gap-4 mt-1">
                 <a
                   href={personalInfo.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-neutral-500 hover:text-ink-light dark:hover:text-ink-dark transition"
+                  className="text-[#5E5E5E] hover:text-ink-light dark:hover:text-ink-dark transition"
                   aria-label="GitHub Profile"
-                  data-cursor="GITHUB"
                 >
-                  <Github className="w-5 h-5" />
+                  <Github className="w-[18px] h-[18px]" />
                 </a>
                 <a
                   href={personalInfo.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-neutral-500 hover:text-ink-light dark:hover:text-ink-dark transition"
+                  className="text-[#5E5E5E] hover:text-ink-light dark:hover:text-ink-dark transition"
                   aria-label="LinkedIn Profile"
-                  data-cursor="LINKEDIN"
                 >
-                  <Linkedin className="w-5 h-5" />
+                  <Linkedin className="w-[18px] h-[18px]" />
                 </a>
               </div>
             </div>
           </div>
 
-          {/* Column 4: Timezone and Back to Top */}
+          {/* Column 4: Timezone + Back to Top */}
           <div className="md:col-span-2 flex flex-col justify-between items-start md:items-end">
             <div className="text-left md:text-right">
-              <div className="text-[10px] font-mono tracking-widest text-neutral-400 uppercase mb-1">
+              <div className="text-xs font-sans font-medium text-[#5E5E5E] uppercase tracking-wide mb-1">
                 Local Time
               </div>
-              <div className="text-sm font-mono font-bold text-ink-light dark:text-ink-dark">
-                {time ? `${time} IST` : 'Loading...'}
+              <div className="text-sm font-mono font-semibold text-ink-light dark:text-ink-dark">
+                {time ? `${time} IST` : '...'}
               </div>
-              <div className="text-[9px] text-neutral-400 font-mono mt-0.5">
+              <div className="text-[11px] text-[#5E5E5E] font-sans mt-0.5">
                 Gujarat, IN (UTC+5:30)
               </div>
             </div>
             
             <button
               onClick={handleScrollToTop}
-              className="mt-6 md:mt-0 p-2 border border-neutral-300 dark:border-neutral-700 hover:border-accent-bronze dark:hover:border-accent-gold hover:text-accent-bronze dark:hover:text-accent-gold rounded transition focus:outline-none"
-              aria-label="Scroll back to top of page"
-              data-cursor="TOP"
+              className="mt-6 md:mt-0 p-2 border border-border-light dark:border-border-dark hover:border-accent-gold hover:text-accent-gold rounded-md transition focus:outline-none text-[#5E5E5E]"
+              aria-label="Scroll back to top"
             >
               <ArrowUp className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        <div className="pt-8 thin-border-t flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono text-neutral-400 gap-4">
+        <div className="pt-6 border-t border-border-light dark:border-border-dark flex flex-col sm:flex-row items-center justify-between text-xs font-sans text-[#5E5E5E] gap-4">
           <div>
-            Built with React, Vite, Tailwind CSS & Framer Motion.
+            Built with React, Vite, Tailwind CSS &amp; Framer Motion.
           </div>
-          <div className="flex gap-4">
-            <a href="#" className="hover:underline">Privacy Policy</a>
-            <span>·</span>
-            <a href="#" className="hover:underline">Terms of Service</a>
+          <div>
+            Designed &amp; developed by Kavy Amrutiya
           </div>
         </div>
       </div>

@@ -134,15 +134,15 @@ export default function CommandPalette({ isOpen, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[15vh] px-4 bg-paper-dark/40 dark:bg-black/60 backdrop-blur-sm transition-opacity animate-fade-in"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[15vh] px-4 bg-ink-light/20 dark:bg-black/50 backdrop-blur-sm transition-opacity"
       onClick={handleBackdropClick}
     >
       <div
         ref={paletteRef}
-        className="w-full max-w-lg overflow-hidden bg-paper-light dark:bg-paper-dark thin-border shadow-2xl rounded-lg"
+        className="w-full max-w-lg overflow-hidden bg-white dark:bg-[#222222] border border-border-light dark:border-border-dark shadow-2xl rounded-lg"
       >
         {/* Search header */}
-        <div className="flex items-center px-4 py-3 thin-border-b bg-paper-light dark:bg-paper-dark">
+        <div className="flex items-center px-4 py-3 border-b border-border-light dark:border-border-dark">
           <Search className="w-5 h-5 text-neutral-400 mr-3" />
           <input
             ref={inputRef}
@@ -189,15 +189,15 @@ export default function CommandPalette({ isOpen, onClose }) {
                     <button
                       key={item.id}
                       onClick={item.action}
-                      className={`w-full flex items-center justify-between px-3 py-2.5 rounded-md text-left transition-colors duration-150
+                      className={`w-full flex items-center justify-between px-3 py-2.5 rounded-md text-left transition-colors duration-100
                         ${isSelected 
-                          ? 'bg-accent-gold/15 dark:bg-accent-gold/10 text-accent-bronze dark:text-accent-gold' 
-                          : 'text-ink-light dark:text-ink-dark hover:bg-neutral-50 dark:hover:bg-neutral-900/50'
+                          ? 'bg-accent-gold/10 text-accent-gold' 
+                          : 'text-ink-light dark:text-ink-dark hover:bg-[#F8F7F4] dark:hover:bg-[#2a2a2a]'
                         }`}
                       onMouseEnter={() => setSelectedIndex(globalIndex)}
                     >
                       <div className="flex items-center gap-3">
-                        <span className={isSelected ? 'text-accent-bronze dark:text-accent-gold' : 'text-neutral-400'}>
+                        <span className={isSelected ? 'text-accent-gold' : 'text-[#5E5E5E]'}>
                           {item.icon}
                         </span>
                         <div>
@@ -222,11 +222,11 @@ export default function CommandPalette({ isOpen, onClose }) {
         </div>
         
         {/* Footer shortcuts */}
-        <div className="px-4 py-2 thin-border-t bg-neutral-50 dark:bg-neutral-900/40 text-[10px] font-mono text-neutral-400 flex items-center justify-between">
+        <div className="px-4 py-2 border-t border-border-light dark:border-border-dark bg-[#F8F7F4] dark:bg-[#1a1a1a] text-[10px] font-mono text-[#5E5E5E] flex items-center justify-between">
           <div className="flex gap-3">
-            <span><kbd className="border border-neutral-300 dark:border-neutral-700 px-1 rounded">↑↓</kbd> Navigate</span>
-            <span><kbd className="border border-neutral-300 dark:border-neutral-700 px-1 rounded">⏎</kbd> Select</span>
-            <span><kbd className="border border-neutral-300 dark:border-neutral-700 px-1 rounded">ESC</kbd> Close</span>
+            <span><kbd className="border border-border-light dark:border-border-dark px-1 rounded">↑↓</kbd> Navigate</span>
+            <span><kbd className="border border-border-light dark:border-border-dark px-1 rounded">⏎</kbd> Select</span>
+            <span><kbd className="border border-border-light dark:border-border-dark px-1 rounded">ESC</kbd> Close</span>
           </div>
           <div>
             <span>⌘K or Ctrl+K to toggle</span>

@@ -4,7 +4,6 @@ import { ThemeProvider } from './context/ThemeContext';
 import { useLenis } from './hooks/useLenis';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import CustomCursor from './components/CustomCursor';
 import CommandPalette from './components/CommandPalette';
 import Home from './pages/Home';
 import About from './pages/About';
@@ -63,7 +62,6 @@ function AppContent() {
       <Footer />
       
       {/* Interactive premium elements */}
-      <CustomCursor />
       <CommandPalette isOpen={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </div>
   );
