@@ -232,7 +232,7 @@ export default function App() {
           <div className="row">
             <h3>Certificates</h3>
             <ul className="plain">
-              {certificates.map(([name, url]) => <li key={url}><Out href={url}>{name}</Out>, IBM / Coursera, March 2026</li>)}
+              {certificates.map(([name, issuer, url]) => <li key={url}><Out href={url}>{name}</Out>, {issuer}</li>)}
             </ul>
           </div>
           <div className="row">

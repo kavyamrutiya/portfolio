@@ -74,14 +74,17 @@ export const skills = [
   ['Machine learning', 'PyTorch, Scikit-learn, CNNs, U-Net, transfer learning, time-series forecasting'],
   ['Computer vision', 'OpenCV, image segmentation, image classification, feature engineering'],
   ['Generative AI', 'Large language models, prompt engineering, Ollama (Llama 3)'],
-  ['Data', 'Pandas, NumPy, Matplotlib, SQL, SQL Server, PostgreSQL, MySQL, MongoDB, Oracle'],
+  ['Data', 'Pandas, NumPy, Matplotlib, Power BI, SQL, SQL Server, PostgreSQL, MySQL, MongoDB, Oracle'],
   ['Languages', 'Python, C++, Java, C#, JavaScript, TypeScript'],
   ['Web', 'ASP.NET Core, Node.js, Express, React, Angular'],
   ['Tools', 'Docker, GitHub Actions, Jest, Git, Azure DevOps, Linux'],
 ]
 
 export const certificates = [
-  ['Data Analysis with Python', 'https://coursera.org/verify/U8BWHQCLG03S'],
-  ['Back-End Apps with Node.js and Express', 'https://coursera.org/verify/PZ8YG5F9148Y'],
-  ['JavaScript Programming Essentials', 'https://coursera.org/verify/PNA0FGQ8QFK8'],
+  ['Python Essentials for MLOps', 'Duke University, October 2026', 'https://coursera.org/verify/C8IBCKSD91ZO'],
+  ['Power BI Data Analyst Professional Certificate', 'Microsoft, October 2026', 'https://coursera.org/verify/professional-cert/8RX3SUL3TK5I'],
+  ['Data Analysis with Python', 'IBM, March 2026', 'https://coursera.org/verify/U8BWHQCLG03S'],
+  ['Algorithm Design', 'BITS Pilani, March 2026', 'https://coursera.org/verify/4G6X8RDK70CG'],
+  ['Back-End Apps with Node.js and Express', 'IBM, March 2026', 'https://coursera.org/verify/PZ8YG5F9148Y'],
+  ['JavaScript Programming Essentials', 'IBM, March 2026', 'https://coursera.org/verify/PNA0FGQ8QFK8'],
 ]
