@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/about", "destination": "/", "permanent": false },
+    { "source": "/project/:id", "destination": "/#work", "permanent": false }
+  ]
+}
